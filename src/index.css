@@ -11,6 +11,13 @@
   --font-hand: "Caveat", cursive;
 }
 
+@keyframes pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+
 body {
   @apply bg-cream text-horse-dark;
 }

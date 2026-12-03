@@ -1,49 +1,39 @@
-import { AnimatePresence } from "motion/react";
-import { useEffect, useState } from "react";
-import ActionButtons from "./components/ActionButtons";
+import { useState } from "react";
+import DeckScreen from "./components/DeckScreen";
 import Header from "./components/Header";
-import SwipeCard from "./components/SwipeCard";
-import { horses } from "./data/horses";
-import { decide, emptyDeck, matches, remaining, type Choice } from "./logic/deck";
+import MatchModal from "./components/MatchModal";
+import MatchesScreen from "./components/MatchesScreen";
+import { horses, type Horse } from "./data/horses";
+import { decide, emptyDeck, isMatch, matches, remaining, type Choice } from "./logic/deck";
 
-const directionOf: Record<Choice, number> = { nope: -1, like: 1, super: 1 };
+type Screen = "deck" | "matches";
 
 /** Root of the Koníček app. */
 export default function App() {
   const [deck, setDeck] = useState(emptyDeck);
-  const [exitDir, setExitDir] = useState(0);
+  const [screen, setScreen] = useState<Screen>("deck");
+  const [newMatch, setNewMatch] = useState<Horse | null>(null);
   const current = remaining(horses, deck)[0];
+  const matched = matches(horses, deck);
 
   function choose(choice: Choice) {
-    if (!current) return;
-    setExitDir(directionOf[choice]);
-    setDeck((d) => decide(d, current.id, choice));
+    setDeck(decide(deck, current.id, choice));
+    if (isMatch(current, choice)) setNewMatch(current);
   }
-
-  useEffect(() => {
-    function onKey(e: KeyboardEvent) {
-      if (e.key === "ArrowLeft") choose("nope");
-      if (e.key === "ArrowRight") choose("like");
-    }
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  });
 
   return (
     <main className="mx-auto flex h-dvh max-w-md flex-col gap-4 overflow-hidden p-4">
-      <Header matchCount={matches(horses, deck).length} onShowMatches={() => {}} />
-      <div className="relative min-h-0 flex-1">
-        <AnimatePresence custom={exitDir}>
-          {current && (
-            <SwipeCard
-              key={current.id}
-              horse={current}
-              onSwipe={(dir) => choose(dir === 1 ? "like" : "nope")}
-            />
-          )}
-        </AnimatePresence>
-      </div>
-      <ActionButtons onNope={() => choose("nope")} onLike={() => choose("like")} />
+      {screen === "deck" ? (
+        <>
+          <Header matchCount={matched.length} onShowMatches={() => setScreen("matches")} />
+          <DeckScreen current={current} keysEnabled={!newMatch} onChoose={choose} />
+        </>
+      ) : (
+        <MatchesScreen matches={matched} onBack={() => setScreen("deck")} onSelect={() => {}} />
+      )}
+      {newMatch && (
+        <MatchModal horse={newMatch} onClose={() => setNewMatch(null)} onMessage={() => setNewMatch(null)} />
+      )}
     </main>
   );
 }
