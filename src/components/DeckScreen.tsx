@@ -33,6 +33,7 @@ export default function DeckScreen({ current, keysEnabled, canUndo, onChoose, on
   useEffect(() => {
     if (!keysEnabled) return;
     function onKey(e: KeyboardEvent) {
+      if (e.target instanceof HTMLSelectElement) return;
       const choice = keyChoices[e.key];
       if (choice) {
         e.preventDefault();
