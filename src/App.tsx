@@ -1,16 +1,19 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import DeckScreen from "./components/DeckScreen";
 import Header from "./components/Header";
 import MatchModal from "./components/MatchModal";
 import MatchesScreen from "./components/MatchesScreen";
+import OutOfHorses from "./components/OutOfHorses";
 import { horses, type Horse } from "./data/horses";
 import { decide, emptyDeck, isMatch, matches, remaining, type Choice } from "./logic/deck";
+import { loadDeck, saveDeck } from "./logic/storage";
 
 type Screen = "deck" | "matches";
 
 /** Root of the Koníček app. */
 export default function App() {
-  const [deck, setDeck] = useState(emptyDeck);
+  const [deck, setDeck] = useState(loadDeck);
+  useEffect(() => saveDeck(deck), [deck]);
   const [screen, setScreen] = useState<Screen>("deck");
   const [newMatch, setNewMatch] = useState<Horse | null>(null);
   const current = remaining(horses, deck)[0];
@@ -26,7 +29,11 @@ export default function App() {
       {screen === "deck" ? (
         <>
           <Header matchCount={matched.length} onShowMatches={() => setScreen("matches")} />
-          <DeckScreen current={current} keysEnabled={!newMatch} onChoose={choose} />
+          {current ? (
+            <DeckScreen current={current} keysEnabled={!newMatch} onChoose={choose} />
+          ) : (
+            <OutOfHorses onRestart={() => setDeck(emptyDeck)} />
+          )}
         </>
       ) : (
         <MatchesScreen matches={matched} onBack={() => setScreen("deck")} onSelect={() => {}} />
