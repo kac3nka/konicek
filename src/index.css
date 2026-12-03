@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #fbf5e9;
+  --color-hay: #f2dfb4;
+  --color-carrot: #ec7a1c;
+  --color-carrot-dark: #c95f0b;
+  --color-horse: #6b4226;
+  --color-horse-dark: #3d2414;
+  --color-heart: #e23d4b;
+  --font-hand: "Caveat", cursive;
+}
+
+body {
+  @apply bg-cream text-horse-dark;
+}
