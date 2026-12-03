@@ -52,7 +52,7 @@ function Stamp({ text, opacity, className }: StampProps) {
     <motion.span
       aria-hidden
       style={{ opacity }}
-      className={`pointer-events-none absolute top-8 rounded-xl border-4 bg-white/80 px-3 font-hand text-5xl font-bold ${className}`}
+      className={`pointer-events-none absolute top-8 rounded-xl border-4 bg-card/80 px-3 font-hand text-5xl font-bold ${className}`}
     >
       {text}
     </motion.span>

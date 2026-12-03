@@ -8,7 +8,18 @@
   --color-horse: #6b4226;
   --color-horse-dark: #3d2414;
   --color-heart: #e23d4b;
+  --color-card: #ffffff;
   --font-hand: "Caveat", cursive;
+}
+
+/* Warm stable-at-night palette: same tokens, darker values. */
+.dark {
+  --color-cream: #2a1a10;
+  --color-card: #3d2719;
+  --color-hay: #5a3b22;
+  --color-horse: #e3c9a6;
+  --color-horse-dark: #f6e8d2;
+  color-scheme: dark;
 }
 
 @keyframes pop {

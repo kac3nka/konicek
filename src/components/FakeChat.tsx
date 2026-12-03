@@ -40,7 +40,7 @@ export default function FakeChat({ horse, onBack }: { horse: Horse; onBack: () =
       <h1 className="flex items-center gap-3 font-hand text-4xl font-bold">
         <Avatar horse={horse} size="size-14" /> {horse.name}
       </h1>
-      <ul aria-live="polite" className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto rounded-2xl bg-white/60 p-3">
+      <ul aria-live="polite" className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto rounded-2xl bg-card/60 p-3">
         {messages.map((m, i) => (
           <li
             key={i}
@@ -64,7 +64,7 @@ export default function FakeChat({ horse, onBack }: { horse: Horse; onBack: () =
           onChange={(e) => setDraft(e.target.value)}
           placeholder="Napiš něco hezkého…"
           autoComplete="off"
-          className="min-w-0 flex-1 rounded-full border-2 border-horse-dark bg-white px-4 py-2 focus-visible:outline-4 focus-visible:outline-carrot"
+          className="min-w-0 flex-1 rounded-full border-2 border-horse-dark bg-card px-4 py-2 focus-visible:outline-4 focus-visible:outline-carrot"
         />
         <button
           type="submit"

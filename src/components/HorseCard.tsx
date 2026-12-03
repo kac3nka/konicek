@@ -10,7 +10,7 @@ export default function HorseCard({ horse }: { horse: Horse }) {
   return (
     <article
       aria-label={`${horse.name}, ${horse.age} let`}
-      className="flex h-full flex-col overflow-hidden rounded-3xl border-4 border-horse-dark bg-white shadow-[6px_6px_0_var(--color-horse-dark)]"
+      className="flex h-full flex-col overflow-hidden rounded-3xl border-4 border-horse-dark bg-card shadow-[6px_6px_0_var(--color-horse-dark)]"
     >
       <img
         src={horse.photo}

@@ -15,7 +15,7 @@ export default function DistanceFilter({ maxKm, onChange }: Props) {
       <select
         value={maxKm}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="rounded-full border-2 border-horse-dark bg-white px-3 py-1 focus-visible:outline-4 focus-visible:outline-carrot"
+        className="rounded-full border-2 border-horse-dark bg-card px-3 py-1 focus-visible:outline-4 focus-visible:outline-carrot"
       >
         {options.map((o) => (
           <option key={o.label} value={o.km}>
