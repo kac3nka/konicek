@@ -5,7 +5,7 @@ import MatchModal from "./components/MatchModal";
 import MatchesScreen from "./components/MatchesScreen";
 import OutOfHorses from "./components/OutOfHorses";
 import { horses, type Horse } from "./data/horses";
-import { decide, emptyDeck, isMatch, matches, remaining, type Choice } from "./logic/deck";
+import { decide, emptyDeck, isMatch, matches, remaining, undo, type Choice } from "./logic/deck";
 import { loadDeck, saveDeck } from "./logic/storage";
 
 type Screen = "deck" | "matches";
@@ -30,7 +30,13 @@ export default function App() {
         <>
           <Header matchCount={matched.length} onShowMatches={() => setScreen("matches")} />
           {current ? (
-            <DeckScreen current={current} keysEnabled={!newMatch} onChoose={choose} />
+            <DeckScreen
+              current={current}
+              keysEnabled={!newMatch}
+              canUndo={deck.decisions.length > 0}
+              onChoose={choose}
+              onUndo={() => setDeck(undo(deck))}
+            />
           ) : (
             <OutOfHorses onRestart={() => setDeck(emptyDeck)} />
           )}

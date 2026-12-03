@@ -6,24 +6,39 @@ import ActionButtons from "./ActionButtons";
 import SwipeCard from "./SwipeCard";
 
 const directionOf: Record<Choice, number> = { nope: -1, like: 1, super: 1 };
+const keyChoices: Record<string, Choice> = { ArrowLeft: "nope", ArrowRight: "like", ArrowUp: "super" };
 
-type Props = { current: Horse | undefined; keysEnabled: boolean; onChoose: (choice: Choice) => void };
+type Props = {
+  current: Horse;
+  keysEnabled: boolean;
+  canUndo: boolean;
+  onChoose: (choice: Choice) => void;
+  onUndo: () => void;
+};
 
-/** The swipeable card stack with buttons and arrow-key controls. */
-export default function DeckScreen({ current, keysEnabled, onChoose }: Props) {
+/** The swipeable card with buttons and keyboard controls (←, →, ↑, Backspace). */
+export default function DeckScreen({ current, keysEnabled, canUndo, onChoose, onUndo }: Props) {
   const [exitDir, setExitDir] = useState(0);
 
   function choose(choice: Choice) {
-    if (!current) return;
     setExitDir(directionOf[choice]);
     onChoose(choice);
+  }
+
+  function undo() {
+    setExitDir(0);
+    onUndo();
   }
 
   useEffect(() => {
     if (!keysEnabled) return;
     function onKey(e: KeyboardEvent) {
-      if (e.key === "ArrowLeft") choose("nope");
-      if (e.key === "ArrowRight") choose("like");
+      const choice = keyChoices[e.key];
+      if (choice) {
+        e.preventDefault();
+        choose(choice);
+      }
+      if (e.key === "Backspace" && canUndo) undo();
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -33,12 +48,10 @@ export default function DeckScreen({ current, keysEnabled, onChoose }: Props) {
     <>
       <div className="relative min-h-0 flex-1">
         <AnimatePresence custom={exitDir}>
-          {current && (
-            <SwipeCard key={current.id} horse={current} onSwipe={(dir) => choose(dir === 1 ? "like" : "nope")} />
-          )}
+          <SwipeCard key={current.id} horse={current} onSwipe={(dir) => choose(dir === 1 ? "like" : "nope")} />
         </AnimatePresence>
       </div>
-      <ActionButtons onNope={() => choose("nope")} onLike={() => choose("like")} />
+      <ActionButtons canUndo={canUndo} onChoose={choose} onUndo={undo} />
     </>
   );
 }
