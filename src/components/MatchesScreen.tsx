@@ -24,11 +24,12 @@ export default function MatchesScreen({ matches, onBack, onSelect }: Props) {
               <button
                 type="button"
                 onClick={() => onSelect(horse)}
+                aria-label={`${horse.name}${isSuper ? " (super like)" : ""}, zobrazit profil`}
                 className="flex w-full flex-col items-center gap-1 rounded-2xl p-1 focus-visible:outline-4 focus-visible:outline-carrot"
               >
                 <Avatar horse={horse} />
                 <span className="font-hand text-2xl font-bold">
-                  {horse.name} {isSuper && <span aria-label="super like">🥕</span>}
+                  {horse.name} {isSuper && "🥕"}
                 </span>
               </button>
             </li>
