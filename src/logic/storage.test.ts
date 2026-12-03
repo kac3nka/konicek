@@ -21,4 +21,10 @@ describe("storage", () => {
     saveDeck(state, store);
     expect(loadDeck(store)).toEqual(state);
   });
+
+  it("returns an empty deck when the saved data is corrupt", () => {
+    const store = fakeStore();
+    store.setItem("konicek:deck", "{broken");
+    expect(loadDeck(store)).toEqual(emptyDeck);
+  });
 });

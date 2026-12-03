@@ -4,10 +4,15 @@ const KEY = "konicek:deck";
 
 type Store = Pick<Storage, "getItem" | "setItem">;
 
-/** Loads saved decisions, or an empty deck on the first visit. */
+/** Loads saved decisions, or an empty deck on the first visit or when the saved data is corrupt. */
 export function loadDeck(store: Store = localStorage): DeckState {
   const saved = store.getItem(KEY);
-  return saved ? JSON.parse(saved) : emptyDeck;
+  if (!saved) return emptyDeck;
+  try {
+    return JSON.parse(saved);
+  } catch {
+    return emptyDeck;
+  }
 }
 
 /** Saves decisions so they survive a page reload. */

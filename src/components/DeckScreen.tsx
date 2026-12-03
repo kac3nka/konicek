@@ -19,13 +19,19 @@ type Props = {
 /** The swipeable card with buttons and keyboard controls (←, →, ↑, Backspace). */
 export default function DeckScreen({ current, keysEnabled, canUndo, onChoose, onUndo }: Props) {
   const [exitDir, setExitDir] = useState(0);
+  const [flying, setFlying] = useState(false);
 
+  /** Decides the current horse; ignored while the previous card is still flying out. */
   function choose(choice: Choice) {
+    if (flying) return;
+    setFlying(true);
     setExitDir(directionOf[choice]);
     onChoose(choice);
   }
 
   function undo() {
+    if (flying) return;
+    setFlying(true);
     setExitDir(0);
     onUndo();
   }
@@ -48,8 +54,12 @@ export default function DeckScreen({ current, keysEnabled, canUndo, onChoose, on
   return (
     <>
       <div className="relative min-h-0 flex-1">
-        <AnimatePresence custom={exitDir}>
-          <SwipeCard key={current.id} horse={current} onSwipe={(dir) => choose(dir === 1 ? "like" : "nope")} />
+        <AnimatePresence custom={exitDir} onExitComplete={() => setFlying(false)}>
+          <SwipeCard
+            key={current.id}
+            horse={current}
+            onSwipe={(dir) => choose(dir === 1 ? "like" : "nope")}
+          />
         </AnimatePresence>
       </div>
       <ActionButtons canUndo={canUndo} onChoose={choose} onUndo={undo} />

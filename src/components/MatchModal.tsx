@@ -7,9 +7,11 @@ type Props = { horse: Horse; onClose: () => void; onMessage: () => void };
 /** "Je to shoda!" popup shown after a mutual like. */
 export default function MatchModal({ horse, onClose, onMessage }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
+  const keepLookingRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     ref.current?.showModal();
+    keepLookingRef.current?.focus();
   }, []);
 
   return (
@@ -38,7 +40,7 @@ export default function MatchModal({ horse, onClose, onMessage }: Props) {
       </button>
       <button
         type="button"
-        autoFocus
+        ref={keepLookingRef}
         onClick={onClose}
         className="mt-3 underline underline-offset-4 focus-visible:outline-4 focus-visible:outline-carrot"
       >
